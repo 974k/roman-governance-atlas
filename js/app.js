@@ -73,8 +73,8 @@ setDepth(store.get("rome-depth") === "essentials" ? "essentials" : "full");
 const MIN = -753, MAX = 1453;
 const pct = y => (y - MIN) / (MAX - MIN) * 100;
 const bandEl = $("#band"), axisEl = $("#axis");
-let era = store.get("rome-era");
-if (!R.eras[era]) era = "republic";
+/* every visit starts at the first era, the kings, and the reader moves forward from there */
+let era = R.order[0];
 
 bandEl.innerHTML = R.band.map(b => {
   const w = pct(b.to) - pct(b.from);
@@ -167,7 +167,6 @@ function drawCard() {
 function selectEra(k) {
   if (!R.eras[k]) return;
   era = k;
-  store.set("rome-era", k);
   $("#stage").style.setProperty("--era", `var(--c-${k})`);
   $$(".seg", bandEl).forEach(s => s.classList.toggle("on", s.dataset.era === k));
   $$(".era-btn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.era === k)));
