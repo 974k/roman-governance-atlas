@@ -1,0 +1,51 @@
+/* Arabic edition: right-to-left layout and Arabic type.
+   Text and headings use Noto Naskh Arabic; the interface uses IBM Plex Sans Arabic. */
+
+:root[lang=ar]{
+--serif:"Noto Naskh Arabic","Alegreya",Georgia,serif;
+--sans:"IBM Plex Sans Arabic","Noto Naskh Arabic","Segoe UI",system-ui,sans-serif;
+--caps:"Noto Naskh Arabic","Alegreya",Georgia,serif}
+[lang=ar] *{letter-spacing:normal!important}
+[lang=ar] body{font-size:17.5px;line-height:1.85}
+[lang=ar] .lead{font-size:19.5px;line-height:1.8}
+[lang=ar] h1{font-size:clamp(44px,6vw,72px);line-height:1.15}
+[lang=ar] h2{line-height:1.3}
+[lang=ar] h3{line-height:1.45}
+[lang=ar] .card h3,[lang=ar] .cd-card h4{line-height:1.3}
+[lang=ar] .sub,[lang=ar] .card .latin,[lang=ar] .fb .think,[lang=ar] .deb .now,[lang=ar] .cs.note,[lang=ar] .terms dt,[lang=ar] .gloss dt{font-style:normal}
+[lang=ar] .rn,[lang=ar] .cn-track a b,[lang=ar] .qq b,[lang=ar] .toc a b{font-family:"Cinzel",Georgia,serif}
+[lang=ar] i{font-family:"Alegreya",Georgia,serif}
+
+/* Time charts run right to left: the earliest date sits on the right, as the text reads.
+   The details card is placed by physical offset, so only its container stays left-to-right. */
+[dir=rtl] .chron-detail{direction:ltr}
+[dir=rtl] .cd-card{direction:rtl}
+[dir=rtl] .kd{margin:0 -5.5px 0 0}
+[dir=rtl] .at::after{left:auto;right:var(--m27)}
+[dir=rtl] .aaxis{margin-left:0;margin-right:calc(16em + 14px)}
+[dir=rtl] .aaxis span{transform:translateX(50%)}
+@media(max-width:640px){[dir=rtl] .aaxis{margin-right:0}}
+[dir=rtl] .seg{text-align:right}
+/* each label inside a left-to-right chart is its own right-to-left run, so «875 م» reads in Arabic order */
+[dir=rtl] .seg span,[dir=rtl] .axis span,[dir=rtl] .cs span,[dir=rtl] .kl,[dir=rtl] .ct.ax span,[dir=rtl] .aaxis span{direction:rtl;unicode-bidi:isolate}
+
+/* the hidden skip link sits off the right edge: in a right-to-left page, overflow to the left would scroll */
+[dir=rtl] .skip{left:auto;right:-9999px}
+[dir=rtl] .skip:focus{right:16px}
+
+/* mirrored spacing */
+[dir=rtl] th,[dir=rtl] td{text-align:right}
+[dir=rtl] .fasti td.len,[dir=rtl] .fasti thead th.r{text-align:left}
+[dir=rtl] .main ul{padding-left:0;padding-right:1.2em}
+[dir=rtl] .note ul{padding-left:0;padding-right:1.1em}
+[dir=rtl] .bib li{padding-left:0;padding-right:1.4em}
+[dir=rtl] .rn{margin-right:0;margin-left:.45em}
+[dir=rtl] .endm{margin-right:0;margin-left:7px}
+[dir=rtl] .legend i,[dir=rtl] .fg .legend .eu{margin-right:0;margin-left:6px}
+[dir=rtl] .gloss dt small{margin-left:0;margin-right:8px}
+[dir=rtl] .tag{margin-right:0;margin-left:8px}
+[dir=rtl] .qq b{margin-right:0;margin-left:8px}
+[dir=rtl] .depth span{padding:0 10px 0 6px}
+[dir=rtl] .cd-card{padding:16px 20px 16px 52px}
+[dir=rtl] .cd-x{right:auto;left:6px}
+[dir=rtl] .cn-arrow svg{transform:scaleX(-1)}
